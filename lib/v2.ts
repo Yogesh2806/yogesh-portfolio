@@ -15,7 +15,7 @@ export const EXP = [
   { when: "Nov 2023 – Jul 2024", co: "Ducima", role: "Design Consultant · Freelance" },
   { when: "Apr – Jul 2024", co: "Swimingo", role: "Product Designer · Freelance" },
   { when: "Jul 2024 – Feb 2026", co: "Wall Street English", role: "Product Designer · via Strawberry Infotech" },
-  { when: "Jan 2025 – Aug 2026", co: "Modent Me", role: "Founder &amp; Creative Head" },
+  { when: "Jan 2026 – Aug 2026", co: "Modent Me", role: "Founder &amp; Creative Head" },
   { when: "Nov 2025 – Now", co: "Doctiq", role: "Founding Product Designer (Part-time)", now: true },
 ];
 
