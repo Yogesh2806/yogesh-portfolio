@@ -31,7 +31,7 @@ export const CASES: Case[] = [
     "idx": "01",
     "kicker": "HealthTech · Clinic SaaS",
     "title": "Redesigning an AI clinic workspace in <span class=\"it ind\">two weeks</span>.",
-    "sub": "Doctiq’s beta worked, but we were adding features faster than I could design them. A medical expo gave us two weeks, so I asked the founder to let me redesign it.",
+    "sub": "Doctiq’s beta worked, but we were adding features faster than I could design them. A medical expo was three weeks out, so I asked the founder to let me redesign it in two and use the third for the expo itself.",
     "meta": [
       [
         "Role",
@@ -39,7 +39,7 @@ export const CASES: Case[] = [
       ],
       [
         "Team",
-        "Solo designer, with the founder and one engineer"
+        "Solo designer. The founder is our main engineer, with one more engineer helping on code"
       ],
       [
         "Platform",
@@ -47,7 +47,7 @@ export const CASES: Case[] = [
       ],
       [
         "Timeline",
-        "Product since 2025 · 2-week revamp sprint"
+        "Product since 2025 · Revamp from 1 July 2026: 2 weeks of product design, then a week of expo pamphlets, ads and shoots"
       ]
     ],
     "cover": {
@@ -98,7 +98,7 @@ export const CASES: Case[] = [
           ],
           [
             "Why then",
-            "A regional medical expo, two weeks away."
+            "A regional medical expo, three weeks away."
           ]
         ],
         "problem": "Doctors fill in rigid forms in the middle of a consult, and patient inquiries pile up on WhatsApp and social DMs at all hours.",

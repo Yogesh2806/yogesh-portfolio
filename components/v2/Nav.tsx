@@ -21,13 +21,15 @@ function Theme() {
     const root = document.documentElement;
     if (root.dataset.theme === v) return;
     const b = e.currentTarget.getBoundingClientRect();
+    const knob = e.currentTarget.parentElement?.querySelector<HTMLElement>(".theme-knob");
     withThemeTransition({ x: b.left + b.width / 2, y: b.top + b.height / 2 }, () => {
       root.dataset.theme = v;
       try { localStorage.setItem("yj-theme", v); } catch {}
-    });
+    }, knob);
   };
   return (
     <div className="theme" role="group" aria-label="Colour theme">
+      <span className="theme-knob" aria-hidden="true" />
       <button className="t-light" onClick={(e) => set("light", e)} aria-label="Light theme" title="Light"><Sun /></button>
       <button className="t-dark" onClick={(e) => set("dark", e)} aria-label="Dark theme" title="Dark"><Moon /></button>
     </div>

@@ -79,7 +79,7 @@ export default function Bento() {
       if (t.tagName === "A") { e.preventDefault(); e.stopPropagation(); }
       if (t.getAttribute("data-click") === "toggleTheme") {
         const b = t.getBoundingClientRect();
-        withThemeTransition({ x: b.left + b.width / 2, y: b.top + b.height / 2 }, () => call("data-click", t, e));
+        withThemeTransition({ x: b.left + b.width / 2, y: b.top + b.height / 2 }, () => call("data-click", t, e), t.querySelector<HTMLElement>(".knob"));
         return;
       }
       call("data-click", t, e);
