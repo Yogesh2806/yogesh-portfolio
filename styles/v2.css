@@ -496,3 +496,33 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .from-bento #main, .from-bento .nav-wrap { animation: from-bento .8s cubic-bezier(.2,.9,.1,1) backwards; }
 @keyframes from-bento { from { opacity: 0; transform: scale(.96); filter: blur(12px); } }
 @media (prefers-reduced-motion: reduce) { .to-bento body > * { transition: none !important; } .from-bento #main, .from-bento .nav-wrap { animation: none; } }
+
+/* story blocks: starting point, evidence + bet */
+.brief { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 32px; }
+.brief.two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 12px; }
+.brief .card { padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+.brief .card .lab { color: var(--c); font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+.brief .card b { font-size: 17px; line-height: 1.4; font-weight: 400; }
+.brief.two .card b { font-size: 20px; font-weight: 500; letter-spacing: -.02em; }
+.brief .card span:not(.lab) { font-size: 15px; line-height: 1.6; color: var(--mu); }
+.callout { margin-top: 12px; border-radius: 24px; padding: 36px 40px; background: linear-gradient(135deg, color-mix(in srgb, var(--c) 14%, transparent), color-mix(in srgb, var(--c) 3%, transparent)); border: 1px solid color-mix(in srgb, var(--c) 32%, transparent); }
+.callout .lab { color: var(--c); font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+.callout p { margin: 14px 0 0; font-size: clamp(20px, 2.2vw, 26px); line-height: 1.35; letter-spacing: -.02em; max-width: 900px; }
+.evd { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 12px; margin-top: 32px; }
+.evd > .card { padding: 28px; display: flex; flex-direction: column; }
+.evd .lab { font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+.evd-row { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; padding: 16px 0; border-top: 1px solid var(--line); align-items: start; margin-top: 0; }
+.evd > .card .lab { margin-bottom: 8px; }
+.evd-tag { font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--c); padding-top: 3px; }
+.evd-row > span:last-child { font-size: 15px; line-height: 1.55; }
+.evd-bet { border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 16px; background: linear-gradient(135deg, color-mix(in srgb, var(--c) 14%, transparent), color-mix(in srgb, var(--c) 3%, transparent)); border: 1px solid color-mix(in srgb, var(--c) 33%, transparent); }
+.evd-bet .lab { color: var(--c); }
+.evd-bet > p { margin: 0; font-size: 22px; line-height: 1.35; letter-spacing: -.015em; }
+.evd-bet > div { border-top: 1px solid color-mix(in srgb, var(--c) 25%, transparent); padding-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.evd-bet > div .lab { color: var(--mu); }
+.evd-bet > div span:last-child { font-size: 15px; line-height: 1.55; color: var(--mu); }
+@media (max-width: 860px) {
+  .brief, .brief.two, .evd { grid-template-columns: 1fr; }
+  .evd-row { grid-template-columns: 1fr; gap: 6px; }
+  .callout { padding: 28px; }
+}

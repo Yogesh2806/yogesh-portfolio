@@ -20,7 +20,7 @@ function Shot({ img, all, i }: { img: Img; all: Img[]; i: number }) {
 }
 
 const NAMES: Record<string, string> = { research: "Research", insight: "The insight", features: "What I designed", tradeoffs: "Trade-offs", impact: "Impact", reflection: "Reflection", foundations: "Foundations", tokens: "Token architecture", workflow: "How I worked", gallery: "In the system", links: "Use it" };
-const nameOf = (b: Block) => ("name" in b ? b.name : NAMES[b.k]);
+const nameOf = (b: Block): string => ("name" in b && b.name ? b.name : NAMES[b.k]);
 const idOf = (b: Block) => nameOf(b).toLowerCase().replace(/&amp;/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function Head({ n, b, title }: { n: number; b: Block; title: string }) {
@@ -52,7 +52,33 @@ function render(b: Block, n: number) {
         {b.personas && <div className="ppl"><span className="lab">{b.plabel || "Personas"}</span>{b.personas.map(([t, d]) => <span key={t}><b dangerouslySetInnerHTML={{ __html: t }} /><i dangerouslySetInnerHTML={{ __html: d }} /></span>)}</div>}
       </>);
     case "insight":
+      if (b.title) {
+        return (<>
+          <Head n={n} b={b} title={b.title} />
+          {b.intro && <H as="p" className="lede" s={b.intro} />}
+          <div className="ins" style={{ marginTop: 32 }}><div className="lab">{b.label || "The insight"}</div><H as="q" s={b.quote} /><H as="p" className="lede" s={b.sub} /></div>
+        </>);
+      }
       return <div className="ins"><div className="lab">{String(n).padStart(2, "0")} · The insight</div><H as="q" s={b.quote} /><H as="p" className="lede" s={b.sub} /></div>;
+    case "start":
+      return (<>
+        <Head n={n} b={b} title={b.title} />
+        <H as="p" className="lede" s={b.intro} />
+        <div className="brief">{b.items.map(([k, v]) => <div key={k} className="card"><span className="lab">{k}</span><H as="b" s={v} /></div>)}</div>
+        <div className="callout"><span className="lab">The problem</span><H as="p" s={b.problem} /></div>
+        {b.extra && <div className="brief two">{b.extra.map(([k, t, d]) => <div key={k} className="card"><span className="lab">{k}</span><H as="b" s={t} /><H as="span" s={d} /></div>)}</div>}
+      </>);
+    case "evidence":
+      return (<>
+        <Head n={n} b={b} title={b.title} />
+        <H as="p" className="lede" s={b.intro} />
+        <div className="evd">
+          <div className="card"><span className="lab">What I had to go on</span>
+            {b.items.map(([t, d], i) => <div key={i} className="evd-row"><span className="evd-tag">{t}</span><H as="span" s={d} /></div>)}
+          </div>
+          <div className="evd-bet"><span className="lab">What I bet on</span><H as="p" s={b.bet} /><div><span className="lab">How sure we are</span><H as="span" s={b.check} /></div></div>
+        </div>
+      </>);
     case "features": {
       const all = b.feats.map((f) => f[3]);
       return (<>
@@ -64,6 +90,7 @@ function render(b: Block, n: number) {
             <Shot img={img} all={all} i={i} />
           </div>
         ))}
+        {b.after && <H as="p" className="lede" s={b.after} />}
       </>);
     }
     case "image":
@@ -77,6 +104,7 @@ function render(b: Block, n: number) {
     case "impact":
       return (<><Head n={n} b={b} title={b.title} />
         <div className="cards imp" style={{ gridTemplateColumns: `repeat(${b.cols || 3}, minmax(0, 1fr))`, marginTop: 0 }}>{b.items.map(([v, d]) => <div key={v} className="card"><b>{v}</b><H s={d} /></div>)}</div>
+        {b.extra && <div className="brief two" style={{ marginTop: 12 }}>{b.extra.map(([k, d]) => <div key={k} className="card" style={b.extra!.length === 1 ? { gridColumn: "1 / -1" } : undefined}><span className="lab">{k}</span><H as="span" s={d} /></div>)}</div>}
         <H as="p" className="note" s={b.note} /></>);
     case "reflection":
       return (<><Head n={n} b={b} title={b.title} /><div className="refl"><H as="p" s={b.a} /><H as="p" s={b.b} /></div><div style={{ marginTop: 24 }}><span className="hand" style={{ color: "var(--pink)", transform: "rotate(-2deg)" }} dangerouslySetInnerHTML={{ __html: b.note }} /></div></>);
