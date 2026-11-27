@@ -7,6 +7,7 @@
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import morphdom from "./morphdom";
+import { withThemeTransition } from "@/lib/themeTransition";
 import { CSS, FONTS, LOGIC, PROPS, render } from "./template";
 
 type Vals = Record<string, unknown>;
@@ -76,6 +77,11 @@ export default function Bento() {
       const t = e.target instanceof Element ? e.target.closest("[data-click]") : null;
       if (!t || !el.contains(t)) return;
       if (t.tagName === "A") { e.preventDefault(); e.stopPropagation(); }
+      if (t.getAttribute("data-click") === "toggleTheme") {
+        const b = t.getBoundingClientRect();
+        withThemeTransition({ x: b.left + b.width / 2, y: b.top + b.height / 2 }, () => call("data-click", t, e));
+        return;
+      }
       call("data-click", t, e);
     };
     const onScroll = (e: Event) => {

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { SITE } from "@/lib/site";
+import { withThemeTransition } from "@/lib/themeTransition";
 import { useSite } from "./Providers";
 import { Burger, Chevron, Close, Moon, Sun } from "./Icons";
 
@@ -16,18 +17,19 @@ const VIS = ["/img/visuals/learnprep-hero.webp", "/img/visuals/minimo-hero.webp"
 
 function Theme() {
   // Which button looks pressed comes from CSS ([data-theme] on <html>), so it is right on the first paint.
-  const set = (v: "dark" | "light") => {
+  const set = (v: "dark" | "light", e: React.MouseEvent<HTMLButtonElement>) => {
     const root = document.documentElement;
     if (root.dataset.theme === v) return;
-    root.classList.add("theme-swap");
-    root.dataset.theme = v;
-    try { localStorage.setItem("yj-theme", v); } catch {}
-    window.setTimeout(() => root.classList.remove("theme-swap"), 450);
+    const b = e.currentTarget.getBoundingClientRect();
+    withThemeTransition({ x: b.left + b.width / 2, y: b.top + b.height / 2 }, () => {
+      root.dataset.theme = v;
+      try { localStorage.setItem("yj-theme", v); } catch {}
+    });
   };
   return (
     <div className="theme" role="group" aria-label="Colour theme">
-      <button className="t-light" onClick={() => set("light")} aria-label="Light theme" title="Light"><Sun /></button>
-      <button className="t-dark" onClick={() => set("dark")} aria-label="Dark theme" title="Dark"><Moon /></button>
+      <button className="t-light" onClick={(e) => set("light", e)} aria-label="Light theme" title="Light"><Sun /></button>
+      <button className="t-dark" onClick={(e) => set("dark", e)} aria-label="Dark theme" title="Dark"><Moon /></button>
     </div>
   );
 }
