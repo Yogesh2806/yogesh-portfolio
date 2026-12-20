@@ -255,6 +255,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .peek-bar .yj { width: 20px; height: 20px; font-size: 9px; }
 .peek-ic { width: 32px; height: 32px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; color: var(--mu); }
 .peek-ic:hover { background: var(--hover); color: var(--tx); }
+.peek-link { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-mono); font-size: 12px; color: var(--mu); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; margin-right: 4px; transition: color .2s ease, border-color .2s ease; }
+.peek-link:hover { color: var(--tx); border-color: var(--mu); }
 .peek-dl { display: inline-flex; align-items: center; gap: 6px; background: var(--tx); color: var(--bg); font-size: 13px; font-weight: 500; padding: 7px 14px; border-radius: 999px; margin-right: 6px; }
 .peek-body { flex: 1; min-height: 0; border-radius: 12px; overflow: hidden; background: var(--bg); display: flex; justify-content: center; align-items: center; padding: 24px; }
 .peek-body > button { height: 100%; max-width: 100%; display: flex; justify-content: center; cursor: zoom-in; }
@@ -430,6 +432,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .peek-win { top: 16px; bottom: 16px; left: 10px; right: 10px; padding: 0 4px 4px; }
   .peek-bar { padding: 0 2px 0 8px; }
   .peek-bar .muted { display: none; }
+  .peek-link span { display: none; }
+  .peek-link { padding: 8px; }
   .peek-dl { padding: 7px 12px; margin-right: 2px; }
   .peek-body { padding: 10px; }
   .peek-body > button { height: 100%; width: 100%; align-items: center; }

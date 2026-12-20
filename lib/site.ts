@@ -6,7 +6,8 @@ export const SITE = {
   role: "Product designer",
   email: "yogeshjeevanv@gmail.com",
   linkedin: "https://www.linkedin.com/in/yogesh-jeevan-1a0002185/",
-  resume: `/resume.pdf?v=${RESUME_V}`,
+  // The PDF lives at a clean address you can share: /resume.pdf (Vercel revalidates it on every request).
+  resume: "/resume.pdf",
   resumeImg: `/img/v2/resume.webp?v=${RESUME_V}`,
   url: "https://yogeshjeevan.cc.cd",
 };
