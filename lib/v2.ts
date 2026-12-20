@@ -1,7 +1,7 @@
 // Content for the V2 home page.
 export const WORK = [
   { href: "/work/doctiq/", c: "var(--ind)", n: "01", kicker: "HealthTech · Clinic SaaS", cover: "/img/home/cover-doctiq.webp", title: "Designing an AI-powered clinic SaaS app, shipped in two weeks",
-    desc: "Founding designer. Dense EMR workflows turned into a hands-free clinical workspace: ambient voice scribe, WhatsApp triage, bed matrix.", chips: ["Founding designer", "Responsive web", "2025"], big: "~5 min → ~45 s", small: "consult documentation time (client-reported)" },
+    desc: "Founding designer. Dense EMR workflows turned into a hands-free clinical workspace: ambient voice scribe, WhatsApp triage, bed matrix.", chips: ["Founding designer", "Responsive web", "2025"], big: "~5 min → <2 min", small: "consult documentation time (client-reported)" },
   { href: "/work/speak-plus/", c: "var(--pink)", n: "02", kicker: "EdTech · Wall Street English", cover: "/img/home/cover-speak.webp", title: "Reviving a dead app: from 5 to 2,000+ paid subscriptions",
     desc: "A strong feature trapped in the wrong container, repositioned inside the core course with new onboarding and in-app promotion.", chips: ["Product strategy", "Web + mobile", "2024–26"], big: "5 → 2,000+", small: "paid subscriptions in six months" },
   { href: "/work/swimingo/", c: "var(--teal)", n: "03", kicker: "Marketplace · Sports", cover: "/img/home/cover-swimingo.webp", title: "Building trust into a two-sided swimming marketplace",
