@@ -9,7 +9,7 @@ export const SITE = {
   // The PDF lives at a clean address you can share: /resume.pdf (Vercel revalidates it on every request).
   resume: "/resume.pdf",
   resumeImg: `/img/v2/resume.webp?v=${RESUME_V}`,
-  url: "https://yogeshjeevan.cc.cd",
+  url: "https://yogeshjeevan.vercel.app",
 };
 
 /** content strings may contain entities like &amp; */

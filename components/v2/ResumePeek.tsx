@@ -18,7 +18,7 @@ export default function ResumePeek({ onClose }: { onClose: () => void }) {
   const close = useRef<HTMLButtonElement>(null);
   const [zoom, setZoom] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [link, setLink] = useState("yogeshjeevan.cc.cd/resume.pdf");
+  const [link, setLink] = useState("yogeshjeevan.vercel.app/resume.pdf");
   useEffect(() => { setLink(`${window.location.host}${SITE.resume}`); }, []);
   const copy = async () => {
     try { await navigator.clipboard.writeText(`${window.location.origin}${SITE.resume}`); } catch {}
